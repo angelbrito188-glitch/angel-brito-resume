@@ -1,379 +1,730 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Angel Brito — Resume</title>
-  <style>
-    /* ── Reset & Base ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Angel Brito — Operations & Customer Care Leader</title>
+<style>
+:root {
+  --navy: #1e2d40;
+  --teal: #2e8b8b;
+  --teal-light: #3ab0b0;
+  --gold: #f0a500;
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --text: #222;
+  --text-muted: #555;
+  --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
 
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f0f2f5;
-      color: #1a1a1a;
-      line-height: 1.6;
-      font-size: 15px;
-    }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    a { color: #2e4057; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+html { scroll-behavior: smooth; }
 
-    /* ── Layout ── */
-    .page {
-      max-width: 860px;
-      margin: 36px auto;
-      background: #fff;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-      border-radius: 8px;
-      overflow: hidden;
-    }
+body {
+  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  line-height: 1.65;
+}
 
-    /* ── Header ── */
-    header {
-      background: #2e4057;
-      color: #fff;
-      padding: 40px 48px 32px;
-    }
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(30,45,64,0.96);
+  backdrop-filter: blur(10px);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 32px; height: 56px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
 
-    header h1 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
-    }
+.nav-name { color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; }
+.nav-name span { color: var(--teal-light); }
 
-    header .subtitle {
-      font-size: 1rem;
-      opacity: 0.85;
-      margin-bottom: 18px;
-      font-weight: 400;
-    }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.8); font-size: 0.85rem;
+  text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--teal-light); }
 
-    .contact-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-      font-size: 0.88rem;
-      opacity: 0.90;
-    }
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy) 0%, #0f1e2e 60%, #1a3a3a 100%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 80px 24px 60px;
+  position: relative; overflow: hidden;
+}
 
-    .contact-bar span {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(46,139,139,0.15) 0%, transparent 60%);
+}
 
-    .contact-bar a { color: #fff; }
+.hero-tag {
+  display: inline-block;
+  background: rgba(46,139,139,0.2);
+  border: 1px solid rgba(58,176,176,0.4);
+  color: var(--teal-light);
+  font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 6px 18px; border-radius: 50px;
+  margin-bottom: 24px;
+  animation: fadeDown 0.8s ease both;
+}
 
-    /* ── Body ── */
-    .body { padding: 36px 48px 48px; }
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  color: #fff; font-weight: 800; letter-spacing: -0.01em;
+  line-height: 1.15; margin-bottom: 16px;
+  animation: fadeDown 0.9s ease 0.1s both;
+}
 
-    /* ── Section ── */
-    .section { margin-bottom: 32px; }
+.hero h1 span { color: var(--teal-light); }
 
-    .section-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #2e4057;
-      border-bottom: 2px solid #2e4057;
-      padding-bottom: 5px;
-      margin-bottom: 16px;
-    }
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: rgba(255,255,255,0.65); max-width: 620px;
+  animation: fadeDown 1s ease 0.2s both;
+}
 
-    /* ── Summary ── */
-    .summary p {
-      color: #333;
-      font-size: 0.95rem;
-    }
+.hero-contact {
+  display: flex; flex-wrap: wrap; gap: 10px 20px;
+  justify-content: center; margin-top: 32px;
+  animation: fadeDown 1s ease 0.3s both;
+}
 
-    /* ── Job Entry ── */
-    .job { margin-bottom: 22px; }
+.hero-contact a {
+  display: flex; align-items: center; gap: 7px;
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 8px 18px; border-radius: 50px; font-size: 0.87rem;
+  transition: all 0.25s;
+}
+.hero-contact a:hover {
+  background: rgba(46,139,139,0.3);
+  border-color: var(--teal-light); color: #fff;
+}
 
-    .job-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 2px;
-    }
+.hero-btns {
+  display: flex; gap: 14px; margin-top: 40px;
+  animation: fadeDown 1s ease 0.4s both;
+}
 
-    .job-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #1a1a1a;
-    }
+.btn {
+  padding: 13px 30px; border-radius: 50px; font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: all 0.25s; letter-spacing: 0.03em;
+}
+.btn-primary {
+  background: var(--teal); color: #fff; border: 2px solid var(--teal);
+}
+.btn-primary:hover { background: var(--teal-light); border-color: var(--teal-light); transform: translateY(-2px); }
+.btn-outline {
+  background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.35);
+}
+.btn-outline:hover { border-color: #fff; transform: translateY(-2px); }
 
-    .job-dates {
-      font-size: 0.85rem;
-      color: #666;
-      white-space: nowrap;
-    }
+/* ── METRICS STRIP ── */
+.metrics {
+  background: var(--navy); padding: 40px 24px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+}
 
-    .job-meta {
-      font-size: 0.88rem;
-      color: #555;
-      margin-bottom: 8px;
-      font-style: italic;
-    }
+.metric {
+  text-align: center; padding: 20px 48px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  animation: fadeUp 0.7s ease both;
+}
+.metric:last-child { border-right: none; }
 
-    .job ul {
-      padding-left: 18px;
-    }
+.metric-num {
+  font-size: 2.4rem; font-weight: 800; color: var(--teal-light);
+  line-height: 1; display: block;
+}
+.metric-label { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
 
-    .job ul li {
-      margin-bottom: 5px;
-      font-size: 0.93rem;
-      color: #333;
-    }
+/* ── SECTIONS ── */
+section { padding: 80px 24px; }
+.container { max-width: 960px; margin: 0 auto; }
 
-    .job ul li strong {
-      color: #1a1a1a;
-    }
+.section-label {
+  text-align: center; margin-bottom: 48px;
+}
+.section-label h2 {
+  font-size: 2rem; font-weight: 800; color: var(--navy);
+  position: relative; display: inline-block;
+}
+.section-label h2::after {
+  content: ''; display: block;
+  width: 48px; height: 4px; background: var(--teal);
+  border-radius: 2px; margin: 10px auto 0;
+}
+.section-label p { color: var(--text-muted); margin-top: 12px; font-size: 1.05rem; }
 
-    /* ── Skills ── */
-    .skills-group { margin-bottom: 10px; font-size: 0.93rem; }
-    .skills-group .skill-cat {
-      font-weight: 700;
-      color: #2e4057;
-    }
+/* ── SUMMARY CARD ── */
+#about { background: var(--white); }
 
-    /* ── Education ── */
-    .edu-row {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      font-size: 0.93rem;
-    }
-    .edu-degree { font-weight: 700; }
-    .edu-year { color: #666; }
+.summary-card {
+  background: var(--off-white); border-radius: 16px;
+  padding: 36px 40px; border-left: 5px solid var(--teal);
+  box-shadow: var(--card-shadow);
+  font-size: 1.05rem; line-height: 1.8; color: var(--text);
+}
+.summary-card strong { color: var(--navy); }
 
-    /* ── Download button ── */
-    .download-bar {
-      text-align: center;
-      padding: 14px;
-      background: #f7f8fa;
-      border-top: 1px solid #e5e7eb;
-    }
+/* ── TIMELINE ── */
+#experience { background: var(--off-white); }
 
-    .download-bar a {
-      display: inline-block;
-      background: #2e4057;
-      color: #fff;
-      padding: 10px 28px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      transition: background 0.2s;
-    }
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--teal), rgba(46,139,139,0.1));
+}
 
-    .download-bar a:hover { background: #1e2e3e; text-decoration: none; }
+.tl-item {
+  position: relative; margin-bottom: 40px;
+  opacity: 0; transform: translateX(-20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
 
-    /* ── Print ── */
-    @media print {
-      body { background: #fff; font-size: 13px; }
-      .page { box-shadow: none; margin: 0; border-radius: 0; max-width: 100%; }
-      .download-bar { display: none; }
-      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
+.tl-dot {
+  position: absolute; left: -40px; top: 18px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--teal); border: 3px solid var(--white);
+  box-shadow: 0 0 0 3px var(--teal);
+}
 
-    /* ── Mobile ── */
-    @media (max-width: 620px) {
-      header, .body { padding: 24px 20px; }
-      header h1 { font-size: 1.6rem; }
-      .job-header { flex-direction: column; }
-    }
-  </style>
+.tl-card {
+  background: var(--white); border-radius: 14px;
+  padding: 24px 28px; box-shadow: var(--card-shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: default;
+}
+.tl-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+
+.tl-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.tl-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+.tl-date {
+  font-size: 0.82rem; background: rgba(46,139,139,0.1);
+  color: var(--teal); padding: 3px 12px; border-radius: 50px;
+  font-weight: 600; white-space: nowrap; align-self: flex-start;
+}
+.tl-company { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; font-style: italic; }
+
+.tl-card ul { padding-left: 18px; }
+.tl-card ul li { margin-bottom: 6px; font-size: 0.93rem; color: #333; }
+.tl-card ul li strong { color: var(--navy); }
+
+.highlight-pill {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--teal), var(--teal-light));
+  color: #fff; font-size: 0.8rem; font-weight: 700;
+  padding: 2px 10px; border-radius: 50px; margin-right: 6px;
+}
+
+/* ── SKILLS ── */
+#skills { background: var(--white); }
+
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+
+.skill-card {
+  background: var(--off-white); border-radius: 14px; padding: 24px;
+  box-shadow: var(--card-shadow);
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.skill-card.visible { opacity: 1; transform: translateY(0); }
+.skill-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.10); }
+
+.skill-card-title {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--teal); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.skill-card-title .icon { font-size: 1.1rem; }
+
+.skill-bar-wrap { margin-bottom: 12px; }
+.skill-bar-label { display: flex; justify-content: space-between; font-size: 0.87rem; margin-bottom: 5px; color: var(--text); }
+.skill-bar-label span:last-child { color: var(--teal); font-weight: 700; }
+.skill-bar-bg { height: 7px; background: #dde3ed; border-radius: 10px; overflow: hidden; }
+.skill-bar-fill {
+  height: 100%; border-radius: 10px; width: 0;
+  background: linear-gradient(90deg, var(--teal), var(--teal-light));
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.tag {
+  background: var(--white); border: 1px solid #d0d9e8;
+  color: var(--text-muted); font-size: 0.8rem;
+  padding: 4px 12px; border-radius: 50px;
+  transition: all 0.2s;
+}
+.tag:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+/* ── EDUCATION ── */
+#education { background: var(--off-white); }
+.edu-card {
+  background: var(--white); border-radius: 14px; padding: 28px 32px;
+  box-shadow: var(--card-shadow); display: flex; align-items: center; gap: 20px;
+  max-width: 560px; margin: 0 auto;
+}
+.edu-icon { font-size: 2.4rem; }
+.edu-degree { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+.edu-school { color: var(--text-muted); font-size: 0.92rem; margin-top: 2px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy); color: rgba(255,255,255,0.6);
+  text-align: center; padding: 32px 24px; font-size: 0.88rem;
+}
+footer a { color: var(--teal-light); text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SCROLL TO TOP ── */
+#scrollTop {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--teal); color: #fff; border: none;
+  font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 99;
+}
+#scrollTop.show { opacity: 1; pointer-events: all; }
+#scrollTop:hover { transform: translateY(-3px); }
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  nav { padding: 0 16px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 0.75rem; }
+  .metric { padding: 16px 24px; }
+  .metric-num { font-size: 1.8rem; }
+  .tl-card { padding: 18px 20px; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  section { padding: 60px 16px; }
+}
+</style>
 </head>
 <body>
-<div class="page">
 
-  <!-- ── HEADER ── -->
-  <header>
-    <h1>Angel Brito</h1>
-    <p class="subtitle">Production Supervisor &nbsp;|&nbsp; Customer Care Manager &nbsp;|&nbsp; Operations Supervisor</p>
-    <div class="contact-bar">
-      <span>📍 West Palm Beach, FL</span>
-      <span>📞 <a href="tel:9547749226">954-774-9226</a></span>
-      <span>✉️ <a href="mailto:angelbrito188@gmail.com">angelbrito188@gmail.com</a></span>
-      <span>🔗 <a href="https://linkedin.com/in/angel-brito-a3738a307" target="_blank">LinkedIn Profile</a></span>
-    </div>
-  </header>
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Angel <span>Brito</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="Angel_Brito_Resume_ATS.pdf" download>Resume ↓</a></li>
+  </ul>
+</nav>
 
-  <!-- ── BODY ── -->
-  <div class="body">
-
-    <!-- SUMMARY -->
-    <div class="section summary">
-      <div class="section-title">Professional Summary</div>
-      <p>
-        Results-driven operations, logistics, and customer care leader with <strong>10+ years</strong> of progressive experience
-        managing remote and on-site teams, optimizing workflows, and driving measurable operational efficiency.
-        Proven track record in <strong>customer experience (CX) leadership, SLA compliance, KPI management,
-        escalation management,</strong> and <strong>workforce management</strong> across fintech, logistics, and retail environments.
-        Skilled in inbound/outbound logistics, process improvement, onboarding program design, and training &amp; development.
-        Proficient in <strong>Salesforce, SharePoint, Power Automate,</strong> and <strong>Microsoft Office Suite.</strong>
-        <strong>Bilingual: English &amp; Spanish.</strong>
-      </p>
-    </div>
-
-    <!-- EXPERIENCE -->
-    <div class="section">
-      <div class="section-title">Work Experience</div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Production / Logistics Supervisor</span>
-          <span class="job-dates">January 2026 – Present</span>
-        </div>
-        <div class="job-meta">Fidelis Logistics &nbsp;·&nbsp; West Palm Beach, FL</div>
-        <ul>
-          <li><strong>Doubled inbound/outbound throughput from 7 to 14 loads per day</strong> by redesigning daily production planning and workflow sequencing.</li>
-          <li>Directed daily pallet repair and production operations, consistently meeting customer deadlines while maintaining OSHA and SDS/MSDS compliance.</li>
-          <li>Managed inbound/outbound truck logistics — scheduling docks, coordinating drivers, and aligning warehouse teams to reduce wait times.</li>
-          <li>Trained and coached production staff on safety standards, quality targets, and efficiency best practices.</li>
-          <li>Planned and adjusted daily/weekly production schedules; resolved equipment and process issues in real time.</li>
-          <li>Coordinated vendor operations and cross-functional teams to eliminate bottlenecks and sustain output gains.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Customer Care Supervisor / Operations</span>
-          <span class="job-dates">January 2025 – November 2025</span>
-        </div>
-        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
-        <ul>
-          <li>Led daily remote customer care operations for a digital fintech platform, ensuring consistent service delivery and SLA compliance.</li>
-          <li><strong>Reduced open case resolution time by 50% — from 60 hours to 30 hours</strong> by redesigning escalation protocols and clarifying team ownership.</li>
-          <li>Built and maintained a <strong>SharePoint knowledge base</strong> with SOPs and training materials, standardizing knowledge access and reducing agent ramp time.</li>
-          <li>Analyzed KPIs and customer interaction data in <strong>Salesforce</strong> to identify performance trends and deploy targeted coaching interventions.</li>
-          <li>Coordinated cross-departmental efforts with Technology, Compliance, and Operations teams to optimize escalation workflows.</li>
-          <li>Led investigations on high-risk compliance cases and implemented corrective and preventive actions (CAPA).</li>
-          <li>Managed remote team performance using <strong>Power Automate</strong> workflows and performance scorecards.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Customer Care Operations</span>
-          <span class="job-dates">2024</span>
-        </div>
-        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
-        <ul>
-          <li>Coordinated cross-functional teams to reduce case escalation time with measurable improvements in resolution speed.</li>
-          <li>Standardized escalation procedures to clarify ownership and reduce interdepartmental handoff friction.</li>
-          <li>Monitored KPIs via Salesforce dashboards and implemented workflow enhancements improving operational efficiency.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Training &amp; Development Specialist</span>
-          <span class="job-dates">2024</span>
-        </div>
-        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
-        <ul>
-          <li>Designed a structured onboarding program that reduced new-hire ramp time and improved role clarity across the customer care team.</li>
-          <li>Developed SOPs and training materials in SharePoint, enabling consistent independent learning.</li>
-          <li>Implemented performance scorecards in Excel and Salesforce to measure productivity and quality against targets.</li>
-          <li>Provided targeted coaching to close skill gaps and foster a culture of continuous learning.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Customer Care Agent</span>
-          <span class="job-dates">2023</span>
-        </div>
-        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
-        <ul>
-          <li>Resolved complex customer escalations across phone, email, and chat with measurable improvements in satisfaction.</li>
-          <li>Managed high-volume inbound inquiries while maintaining steady response times and accurate CRM records in Salesforce.</li>
-          <li>Documented recurring issues and proposed process changes that reduced repeat contacts.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Operations Manager</span>
-          <span class="job-dates">2021 – 2023</span>
-        </div>
-        <div class="job-meta">Best Buy &nbsp;·&nbsp; Florida</div>
-        <ul>
-          <li>Directed store operations, logistics, and team management for daily performance excellence.</li>
-          <li>Mentored and developed new leaders and department supervisors, building a strong talent pipeline.</li>
-          <li>Oversaw scheduling, inventory control, and sales operations to consistently meet and exceed KPIs.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-header">
-          <span class="job-title">Operations Leader → Mobile Assistant Manager → Mobile Team Lead → Mobile Agent</span>
-          <span class="job-dates">2013 – 2021</span>
-        </div>
-        <div class="job-meta">Best Buy &nbsp;·&nbsp; Florida</div>
-        <ul>
-          <li>Progressive 8-year career from frontline Mobile Agent to Operations Leader, consistently exceeding sales targets and service standards.</li>
-          <li>Led mobile sales teams, coordinated marketing initiatives, trained associates on product launches, and supported store KPI achievement.</li>
-        </ul>
-      </div>
-
-    </div><!-- /experience -->
-
-    <!-- SKILLS -->
-    <div class="section">
-      <div class="section-title">Core Competencies &amp; Skills</div>
-
-      <div class="skills-group">
-        <span class="skill-cat">Operations &amp; Leadership: </span>
-        Operations Management · Remote Team Management · Workforce Management · Performance Management ·
-        Strategic Planning · Process Improvement · SLA Compliance · KPI Management · Escalation Management ·
-        Vendor Operations · Cross-Functional Collaboration · Logistics Management · Inventory Control
-      </div>
-      <div class="skills-group">
-        <span class="skill-cat">Customer Experience: </span>
-        Customer Experience (CX) · Customer Care Supervision · Customer Success · Customer Retention ·
-        Account Management · Conflict Resolution · Escalation Handling · B2B · Onboarding
-      </div>
-      <div class="skills-group">
-        <span class="skill-cat">Training &amp; Development: </span>
-        Training &amp; Development · Onboarding Program Design · SOP Development · Coaching ·
-        Performance Scorecards · Curriculum Development · CAPA
-      </div>
-      <div class="skills-group">
-        <span class="skill-cat">Technology &amp; Tools: </span>
-        Salesforce CRM · SharePoint · Power Automate · Microsoft Office Suite · Google Workspace · Jira · Slack · Data Analysis
-      </div>
-      <div class="skills-group">
-        <span class="skill-cat">Languages: </span>
-        English (Native) · Spanish (Highly Proficient)
-      </div>
-    </div>
-
-    <!-- EDUCATION -->
-    <div class="section">
-      <div class="section-title">Education</div>
-      <div class="edu-row">
-        <div>
-          <span class="edu-degree">High School Diploma</span>
-          &nbsp;·&nbsp; Dave Thomas Education Center
-        </div>
-        <span class="edu-year">May 2013</span>
-      </div>
-    </div>
-
-  </div><!-- /body -->
-
-  <!-- DOWNLOAD BAR -->
-  <div class="download-bar">
-    <a href="Angel_Brito_Resume_ATS.pdf" download>⬇ Download PDF Resume</a>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">Open to Remote &amp; West Palm Beach Opportunities</div>
+  <h1>Angel <span>Brito</span></h1>
+  <p class="hero-subtitle">
+    Operations &amp; Customer Care Leader with 10+ years driving team performance,
+    process improvement, and operational efficiency across fintech, logistics, and retail.
+  </p>
+  <div class="hero-contact">
+    <a href="tel:9547749226">📞 954-774-9226</a>
+    <a href="mailto:angelbrito188@gmail.com">✉️ angelbrito188@gmail.com</a>
+    <a href="https://linkedin.com/in/angel-brito-a3738a307" target="_blank">🔗 LinkedIn</a>
+    <a href="#">📍 West Palm Beach, FL</a>
   </div>
+  <div class="hero-btns">
+    <a href="Angel_Brito_Resume_ATS.pdf" download class="btn btn-primary">⬇ Download Resume</a>
+    <a href="#experience" class="btn btn-outline">View My Experience</a>
+  </div>
+</section>
 
-</div><!-- /page -->
+<!-- METRICS -->
+<div class="metrics">
+  <div class="metric">
+    <span class="metric-num" data-target="10">0</span>
+    <span class="metric-label">Years of Leadership</span>
+  </div>
+  <div class="metric">
+    <span class="metric-num" data-target="50" data-suffix="%">0%</span>
+    <span class="metric-label">Case Resolution Improvement</span>
+  </div>
+  <div class="metric">
+    <span class="metric-num" data-target="2" data-suffix="×">0×</span>
+    <span class="metric-label">Throughput Increase at FIDELIS</span>
+  </div>
+  <div class="metric">
+    <span class="metric-num" data-target="3">0</span>
+    <span class="metric-label">Industries Led</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">
+      <h2>Professional Summary</h2>
+      <p>What I bring to every team and organization</p>
+    </div>
+    <div class="summary-card">
+      Results-driven operations, logistics, and customer care leader with <strong>10+ years</strong> of progressive experience
+      managing remote and on-site teams, optimizing workflows, and driving measurable operational efficiency.
+      Proven track record in <strong>customer experience (CX) leadership, SLA compliance, KPI management,
+      escalation management,</strong> and <strong>workforce management</strong> across fintech, logistics, and retail environments.
+      Skilled in inbound/outbound logistics, process improvement, onboarding program design, and training &amp; development.
+      Proficient in <strong>Salesforce, SharePoint, Power Automate,</strong> and the full <strong>Microsoft Office Suite.</strong>
+      <strong>Bilingual in English and Spanish.</strong> Passionate about building high-performing teams and delivering
+      consistent service excellence through strong execution and data-driven decision-making.
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">
+      <h2>Work Experience</h2>
+      <p>A decade of progressive leadership across operations, care, and logistics</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <span class="tl-title">Production / Logistics Supervisor</span>
+            <span class="tl-date">Jan 2026 – Present</span>
+          </div>
+          <div class="tl-company">Fidelis Logistics · West Palm Beach, FL</div>
+          <ul>
+            <li><span class="highlight-pill">2× Throughput</span><strong>Doubled inbound/outbound from 7 to 14 loads/day</strong> by redesigning production planning and workflow sequencing.</li>
+            <li>Managed truck logistics — scheduling docks, coordinating drivers, aligning warehouse teams to reduce wait times.</li>
+            <li>Trained and coached staff on safety standards, quality targets, and efficiency best practices.</li>
+            <li>Ensured OSHA and SDS/MSDS compliance across daily operations; resolved equipment and process issues in real time.</li>
+            <li>Coordinated vendor operations and cross-functional teams to eliminate bottlenecks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <span class="tl-title">Customer Care Supervisor / Operations</span>
+            <span class="tl-date">Jan 2025 – Nov 2025</span>
+          </div>
+          <div class="tl-company">MyBambu (Fintech) · Florida — Remote</div>
+          <ul>
+            <li><span class="highlight-pill">−50% Resolution Time</span><strong>Cut open case resolution from 60 → 30 hours</strong> by redesigning escalation protocols.</li>
+            <li>Built a <strong>SharePoint knowledge base</strong> with SOPs that standardized knowledge access and reduced ramp time.</li>
+            <li>Analyzed KPIs in <strong>Salesforce</strong> to identify trends and deploy targeted coaching.</li>
+            <li>Managed remote team performance using <strong>Power Automate</strong> workflows and performance scorecards.</li>
+            <li>Led high-risk compliance investigations and implemented CAPA actions to protect customers and the business.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <span class="tl-title">Customer Care Operations</span>
+            <span class="tl-date">2024</span>
+          </div>
+          <div class="tl-company">MyBambu · Florida — Remote</div>
+          <ul>
+            <li>Standardized escalation procedures to clarify ownership and reduce interdepartmental handoff friction.</li>
+            <li>Monitored KPIs via Salesforce dashboards and implemented workflow enhancements improving efficiency.</li>
+            <li>Coordinated cross-functional teams to achieve measurable improvements in resolution speed.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <span class="tl-title">Training &amp; Development Specialist</span>
+            <span class="tl-date">2024</span>
+          </div>
+          <div class="tl-company">MyBambu · Florida — Remote</div>
+          <ul>
+            <li>Designed onboarding program that reduced new-hire ramp time and improved role clarity.</li>
+            <li>Developed SOPs and training materials in SharePoint for consistent independent learning.</li>
+            <li>Implemented performance scorecards in Excel and Salesforce to measure productivity against targets.</li>
+            <li>Provided targeted coaching to close skill gaps and foster a culture of continuous learning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <span class="tl-title">Customer Care Agent</span>
+            <span class="tl-date">2023</span>
+          </div>
+          <div class="tl-company">MyBambu · Florida — Remote</div>
+          <ul>
+            <li>Resolved complex escalations across phone, email, and chat with measurable satisfaction improvements.</li>
+            <li>Managed high-volume inbound inquiries while maintaining accurate CRM records in Salesforce.</li>
+            <li>Documented recurring issues and proposed process changes that reduced repeat contacts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <span class="tl-title">Operations Manager</span>
+            <span class="tl-date">2021 – 2023</span>
+          </div>
+          <div class="tl-company">Best Buy · Florida</div>
+          <ul>
+            <li>Directed store operations, logistics, and team management for daily performance excellence.</li>
+            <li>Mentored and developed new leaders and department supervisors, building a strong talent pipeline.</li>
+            <li>Oversaw scheduling, inventory control, and sales operations to consistently exceed KPIs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <span class="tl-title">Operations Leader → Mobile Asst. Manager → Mobile Team Lead → Mobile Agent</span>
+            <span class="tl-date">2013 – 2021</span>
+          </div>
+          <div class="tl-company">Best Buy · Florida</div>
+          <ul>
+            <li>8-year progressive career from frontline Mobile Agent to Operations Leader, consistently exceeding sales targets and service standards.</li>
+            <li>Led mobile teams, coordinated marketing initiatives, trained associates on product launches, and supported store KPI achievement.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">
+      <h2>Skills &amp; Expertise</h2>
+      <p>Tools, competencies, and capabilities I bring to every role</p>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">⚙️</span> Operations & Leadership</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Operations Management</span><span>95%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>KPI / SLA Management</span><span>93%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="93"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Process Improvement</span><span>90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Workforce Management</span><span>88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">🤝</span> Customer Experience</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Customer Care Leadership</span><span>95%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Escalation Management</span><span>92%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Customer Retention</span><span>88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Conflict Resolution</span><span>90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">🎓</span> Training & Development</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Training Program Design</span><span>92%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Onboarding Design</span><span>90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Coaching & Mentoring</span><span>93%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="93"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>SOP Development</span><span>88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">💻</span> Technology & Tools</div>
+        <div class="tag-list">
+          <span class="tag">Salesforce CRM</span>
+          <span class="tag">SharePoint</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Microsoft Office</span>
+          <span class="tag">Google Workspace</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Slack</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">CRM Systems</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">🌎</span> Languages</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>English</span><span>Native</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="100"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Spanish</span><span>Highly Proficient</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title"><span class="icon">🚚</span> Logistics & Operations</div>
+        <div class="tag-list">
+          <span class="tag">Inbound/Outbound Logistics</span>
+          <span class="tag">Vendor Management</span>
+          <span class="tag">Dock Scheduling</span>
+          <span class="tag">Inventory Control</span>
+          <span class="tag">OSHA Compliance</span>
+          <span class="tag">Production Planning</span>
+          <span class="tag">Cross-functional Collaboration</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">
+      <h2>Education</h2>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">High School Diploma</div>
+        <div class="edu-school">Dave Thomas Education Center &nbsp;·&nbsp; May 2013</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Angel Brito &nbsp;·&nbsp; West Palm Beach, FL &nbsp;·&nbsp;
+    <a href="mailto:angelbrito188@gmail.com">angelbrito188@gmail.com</a> &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/angel-brito-a3738a307" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── Scroll-to-top button
+const scrollBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollBtn.classList.toggle('show', window.scrollY > 400);
+});
+
+// ── Intersection Observer for timeline & skill cards
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.tl-item, .skill-card').forEach(el => observer.observe(el));
+
+// ── Skill bar animation
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.skill-card').forEach(el => barObserver.observe(el));
+
+// ── Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  const update = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(ease * target) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-target]').forEach(animateCounter);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelector('.metrics') && counterObserver.observe(document.querySelector('.metrics'));
+</script>
 </body>
 </html>
