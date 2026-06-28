@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angel Brito — Resume</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a1a;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    a { color: #2e4057; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 860px;
+      margin: 36px auto;
+      background: #fff;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #2e4057;
+      color: #fff;
+      padding: 40px 48px 32px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    header .subtitle {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-size: 0.88rem;
+      opacity: 0.90;
+    }
+
+    .contact-bar span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-bar a { color: #fff; }
+
+    /* ── Body ── */
+    .body { padding: 36px 48px 48px; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 32px; }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2e4057;
+      border-bottom: 2px solid #2e4057;
+      padding-bottom: 5px;
+      margin-bottom: 16px;
+    }
+
+    /* ── Summary ── */
+    .summary p {
+      color: #333;
+      font-size: 0.95rem;
+    }
+
+    /* ── Job Entry ── */
+    .job { margin-bottom: 22px; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+
+    .job-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .job-dates {
+      font-size: 0.85rem;
+      color: #666;
+      white-space: nowrap;
+    }
+
+    .job-meta {
+      font-size: 0.88rem;
+      color: #555;
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .job ul {
+      padding-left: 18px;
+    }
+
+    .job ul li {
+      margin-bottom: 5px;
+      font-size: 0.93rem;
+      color: #333;
+    }
+
+    .job ul li strong {
+      color: #1a1a1a;
+    }
+
+    /* ── Skills ── */
+    .skills-group { margin-bottom: 10px; font-size: 0.93rem; }
+    .skills-group .skill-cat {
+      font-weight: 700;
+      color: #2e4057;
+    }
+
+    /* ── Education ── */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 0.93rem;
+    }
+    .edu-degree { font-weight: 700; }
+    .edu-year { color: #666; }
+
+    /* ── Download button ── */
+    .download-bar {
+      text-align: center;
+      padding: 14px;
+      background: #f7f8fa;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .download-bar a {
+      display: inline-block;
+      background: #2e4057;
+      color: #fff;
+      padding: 10px 28px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+
+    .download-bar a:hover { background: #1e2e3e; text-decoration: none; }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; font-size: 13px; }
+      .page { box-shadow: none; margin: 0; border-radius: 0; max-width: 100%; }
+      .download-bar { display: none; }
+      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 620px) {
+      header, .body { padding: 24px 20px; }
+      header h1 { font-size: 1.6rem; }
+      .job-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <header>
+    <h1>Angel Brito</h1>
+    <p class="subtitle">Production Supervisor &nbsp;|&nbsp; Customer Care Manager &nbsp;|&nbsp; Operations Supervisor</p>
+    <div class="contact-bar">
+      <span>📍 West Palm Beach, FL</span>
+      <span>📞 <a href="tel:9547749226">954-774-9226</a></span>
+      <span>✉️ <a href="mailto:angelbrito188@gmail.com">angelbrito188@gmail.com</a></span>
+      <span>🔗 <a href="https://linkedin.com/in/angel-brito-a3738a307" target="_blank">LinkedIn Profile</a></span>
+    </div>
+  </header>
+
+  <!-- ── BODY ── -->
+  <div class="body">
+
+    <!-- SUMMARY -->
+    <div class="section summary">
+      <div class="section-title">Professional Summary</div>
+      <p>
+        Results-driven operations, logistics, and customer care leader with <strong>10+ years</strong> of progressive experience
+        managing remote and on-site teams, optimizing workflows, and driving measurable operational efficiency.
+        Proven track record in <strong>customer experience (CX) leadership, SLA compliance, KPI management,
+        escalation management,</strong> and <strong>workforce management</strong> across fintech, logistics, and retail environments.
+        Skilled in inbound/outbound logistics, process improvement, onboarding program design, and training &amp; development.
+        Proficient in <strong>Salesforce, SharePoint, Power Automate,</strong> and <strong>Microsoft Office Suite.</strong>
+        <strong>Bilingual: English &amp; Spanish.</strong>
+      </p>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+      <div class="section-title">Work Experience</div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Production / Logistics Supervisor</span>
+          <span class="job-dates">January 2026 – Present</span>
+        </div>
+        <div class="job-meta">Fidelis Logistics &nbsp;·&nbsp; West Palm Beach, FL</div>
+        <ul>
+          <li><strong>Doubled inbound/outbound throughput from 7 to 14 loads per day</strong> by redesigning daily production planning and workflow sequencing.</li>
+          <li>Directed daily pallet repair and production operations, consistently meeting customer deadlines while maintaining OSHA and SDS/MSDS compliance.</li>
+          <li>Managed inbound/outbound truck logistics — scheduling docks, coordinating drivers, and aligning warehouse teams to reduce wait times.</li>
+          <li>Trained and coached production staff on safety standards, quality targets, and efficiency best practices.</li>
+          <li>Planned and adjusted daily/weekly production schedules; resolved equipment and process issues in real time.</li>
+          <li>Coordinated vendor operations and cross-functional teams to eliminate bottlenecks and sustain output gains.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Customer Care Supervisor / Operations</span>
+          <span class="job-dates">January 2025 – November 2025</span>
+        </div>
+        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
+        <ul>
+          <li>Led daily remote customer care operations for a digital fintech platform, ensuring consistent service delivery and SLA compliance.</li>
+          <li><strong>Reduced open case resolution time by 50% — from 60 hours to 30 hours</strong> by redesigning escalation protocols and clarifying team ownership.</li>
+          <li>Built and maintained a <strong>SharePoint knowledge base</strong> with SOPs and training materials, standardizing knowledge access and reducing agent ramp time.</li>
+          <li>Analyzed KPIs and customer interaction data in <strong>Salesforce</strong> to identify performance trends and deploy targeted coaching interventions.</li>
+          <li>Coordinated cross-departmental efforts with Technology, Compliance, and Operations teams to optimize escalation workflows.</li>
+          <li>Led investigations on high-risk compliance cases and implemented corrective and preventive actions (CAPA).</li>
+          <li>Managed remote team performance using <strong>Power Automate</strong> workflows and performance scorecards.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Customer Care Operations</span>
+          <span class="job-dates">2024</span>
+        </div>
+        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
+        <ul>
+          <li>Coordinated cross-functional teams to reduce case escalation time with measurable improvements in resolution speed.</li>
+          <li>Standardized escalation procedures to clarify ownership and reduce interdepartmental handoff friction.</li>
+          <li>Monitored KPIs via Salesforce dashboards and implemented workflow enhancements improving operational efficiency.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Training &amp; Development Specialist</span>
+          <span class="job-dates">2024</span>
+        </div>
+        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
+        <ul>
+          <li>Designed a structured onboarding program that reduced new-hire ramp time and improved role clarity across the customer care team.</li>
+          <li>Developed SOPs and training materials in SharePoint, enabling consistent independent learning.</li>
+          <li>Implemented performance scorecards in Excel and Salesforce to measure productivity and quality against targets.</li>
+          <li>Provided targeted coaching to close skill gaps and foster a culture of continuous learning.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Customer Care Agent</span>
+          <span class="job-dates">2023</span>
+        </div>
+        <div class="job-meta">MyBambu &nbsp;·&nbsp; Florida (Remote)</div>
+        <ul>
+          <li>Resolved complex customer escalations across phone, email, and chat with measurable improvements in satisfaction.</li>
+          <li>Managed high-volume inbound inquiries while maintaining steady response times and accurate CRM records in Salesforce.</li>
+          <li>Documented recurring issues and proposed process changes that reduced repeat contacts.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Operations Manager</span>
+          <span class="job-dates">2021 – 2023</span>
+        </div>
+        <div class="job-meta">Best Buy &nbsp;·&nbsp; Florida</div>
+        <ul>
+          <li>Directed store operations, logistics, and team management for daily performance excellence.</li>
+          <li>Mentored and developed new leaders and department supervisors, building a strong talent pipeline.</li>
+          <li>Oversaw scheduling, inventory control, and sales operations to consistently meet and exceed KPIs.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Operations Leader → Mobile Assistant Manager → Mobile Team Lead → Mobile Agent</span>
+          <span class="job-dates">2013 – 2021</span>
+        </div>
+        <div class="job-meta">Best Buy &nbsp;·&nbsp; Florida</div>
+        <ul>
+          <li>Progressive 8-year career from frontline Mobile Agent to Operations Leader, consistently exceeding sales targets and service standards.</li>
+          <li>Led mobile sales teams, coordinated marketing initiatives, trained associates on product launches, and supported store KPI achievement.</li>
+        </ul>
+      </div>
+
+    </div><!-- /experience -->
+
+    <!-- SKILLS -->
+    <div class="section">
+      <div class="section-title">Core Competencies &amp; Skills</div>
+
+      <div class="skills-group">
+        <span class="skill-cat">Operations &amp; Leadership: </span>
+        Operations Management · Remote Team Management · Workforce Management · Performance Management ·
+        Strategic Planning · Process Improvement · SLA Compliance · KPI Management · Escalation Management ·
+        Vendor Operations · Cross-Functional Collaboration · Logistics Management · Inventory Control
+      </div>
+      <div class="skills-group">
+        <span class="skill-cat">Customer Experience: </span>
+        Customer Experience (CX) · Customer Care Supervision · Customer Success · Customer Retention ·
+        Account Management · Conflict Resolution · Escalation Handling · B2B · Onboarding
+      </div>
+      <div class="skills-group">
+        <span class="skill-cat">Training &amp; Development: </span>
+        Training &amp; Development · Onboarding Program Design · SOP Development · Coaching ·
+        Performance Scorecards · Curriculum Development · CAPA
+      </div>
+      <div class="skills-group">
+        <span class="skill-cat">Technology &amp; Tools: </span>
+        Salesforce CRM · SharePoint · Power Automate · Microsoft Office Suite · Google Workspace · Jira · Slack · Data Analysis
+      </div>
+      <div class="skills-group">
+        <span class="skill-cat">Languages: </span>
+        English (Native) · Spanish (Highly Proficient)
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="edu-row">
+        <div>
+          <span class="edu-degree">High School Diploma</span>
+          &nbsp;·&nbsp; Dave Thomas Education Center
+        </div>
+        <span class="edu-year">May 2013</span>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- DOWNLOAD BAR -->
+  <div class="download-bar">
+    <a href="Angel_Brito_Resume_ATS.pdf" download>⬇ Download PDF Resume</a>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>
